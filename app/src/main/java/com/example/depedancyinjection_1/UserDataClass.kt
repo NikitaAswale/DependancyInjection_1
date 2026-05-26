@@ -1,7 +1,5 @@
 package com.example.depedancyinjection_1
 
-import android.location.Address
-
 data class UserDataClass(
     val id : Int,
     val name : String,

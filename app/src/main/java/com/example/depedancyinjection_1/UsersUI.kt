@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -144,7 +143,7 @@ fun UserUI(viewModel: UserViewModel = hiltViewModel(), navController: NavControl
 }
 
 @Composable
-fun UserList(user : UserDataClass, navController : NavController){
+fun UserList(user: UserDataClass, navController: NavController){
 
     Card(modifier = Modifier.fillMaxWidth()
         .padding(16.dp),
@@ -178,7 +177,7 @@ fun UserList(user : UserDataClass, navController : NavController){
                         fontWeight = FontWeight.Bold,
                         color = Color.Black,
                         modifier = Modifier.clickable{
-                            navController.navigate("Screen2")
+                            navController.navigate("Screen2/${user.id}")
                         }
                     )
                     Text(

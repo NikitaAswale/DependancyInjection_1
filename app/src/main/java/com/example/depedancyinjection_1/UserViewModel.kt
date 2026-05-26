@@ -14,6 +14,10 @@ class UserViewModel @Inject constructor(val usersRepository: UserRepository) : V
     private val _users = MutableStateFlow<List<UserDataClass>>(emptyList())
     val users: StateFlow<List<UserDataClass>> = _users
 
+    private val _userId = MutableStateFlow<List<UserDataClass>>(emptyList())
+
+    val userId : StateFlow<List<UserDataClass>> = _userId
+
     init {
         fetchUsers()
     }
@@ -23,4 +27,11 @@ class UserViewModel @Inject constructor(val usersRepository: UserRepository) : V
             _users.value = usersRepository.getUsers()
         }
     }
+
+    fun fetchUserID(postId : Int) {
+        viewModelScope.launch {
+            _users.value = listOf(usersRepository.getID(postId))
+        }
+    }
+
 }

@@ -1,5 +1,6 @@
 package com.example.depedancyinjection_1
 
+import android.icu.text.IDNA
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -42,6 +43,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,13 +59,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import org.w3c.dom.Text
+import retrofit2.http.POST
 import kotlin.math.hypot
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UsersDirectory(navController: NavController) {
+fun UsersDirectory(navController: NavController, viewModel: UserViewModel = hiltViewModel(), postId : Int) {
+
+    LaunchedEffect(postId) {
+        viewModel.fetchUserID(postId)
+    }
+
+    val usersList by viewModel.users.collectAsState()
+    val user = usersList.firstOrNull { it.id == postId }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -168,7 +182,8 @@ fun UsersDirectory(navController: NavController) {
                     Spacer(Modifier.height(4.dp))
 
                     Text(
-                        "Name",
+
+                        user?.name ?: "Loading...",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.Black
@@ -177,7 +192,7 @@ fun UsersDirectory(navController: NavController) {
                     Spacer(Modifier.height(4.dp))
 
                     Text(
-                        "Designation",
+                        user?.company?.name ?: "Loading...",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Normal,
                         color = Color.Gray,
@@ -211,7 +226,7 @@ fun UsersDirectory(navController: NavController) {
                             )
 
                             Text(
-                                "Experienced leader with over 10 years in the tech industry specializing in agile workflows and cross-functional team management. passionate about building scalable user-centric products.",
+                                user?.company?.catchPhrase ?: "Loading...",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.Gray
@@ -273,7 +288,7 @@ fun UsersDirectory(navController: NavController) {
                                 )
 
                                 Text(
-                                    "nikitaaswale26@gmail.com",
+                                    user?.email ?: "Loading...",
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.Gray
@@ -316,7 +331,7 @@ fun UsersDirectory(navController: NavController) {
                                 )
 
                                 Text(
-                                    "nikitaaswale26@gmail.com",
+                                    user?.phone ?: "Loading...",
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.Gray
@@ -360,7 +375,7 @@ fun UsersDirectory(navController: NavController) {
                                 )
 
                                 Text(
-                                    "nikitaaswale26@gmail.com",
+                                    user?.let { "${it.address.suite}, ${it.address.street}, ${it.address.city}" } ?: "Loading...",
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.Gray

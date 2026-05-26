@@ -42,23 +42,10 @@ fun NavComponent(){
         }
 
 
-        composable("Screen2") {
-            UsersDirectory(navController = navController)
+        composable("Screen2/{postId}") { backStackEntry ->
+            val postId = backStackEntry.arguments?.getString("postId")?.toIntOrNull() ?:1
+            UsersDirectory(navController = navController, postId = postId)
         }
-
-
-
-
-
-//        composable("Screen2/{postId}") { backStackEntry ->
-//            val postId = backStackEntry.arguments?.getString("postId")?.toIntOrNull() ?: 1
-//            Discussion_UI(navController = navController, postId = postId)
-//        }
-//
-//        composable("Screen3/{name}"){ backStackEntry ->
-//            val name = backStackEntry.arguments?.getString("name")?.toString() ?: ""
-//            Profile(navController = navController, name = name)
-//        }
 
     }
 }

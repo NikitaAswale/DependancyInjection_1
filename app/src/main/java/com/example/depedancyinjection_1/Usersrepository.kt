@@ -8,4 +8,8 @@ class UserRepository @Inject constructor(val apiService: APIService) {
     suspend fun getUsers(): List<UserDataClass> {
         return apiService.getUsers()
     }
+
+    suspend fun getID(postId : Int): UserDataClass{
+        return apiService.getID(postId)
+    }
 }
